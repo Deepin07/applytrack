@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+  DESIGN TOKENS
+  Every name here becomes a set of Tailwind classes.
+  --color-applied, for example, gives us bg-applied, text-applied, border-applied.
+*/
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  /* The four pastels: one per application status */
+  --color-applied: #cddfff;
+  --color-interview: #d6bbfb;
+  --color-selected: #ffd367;
+  --color-rejected: #ffb1e9;
+
+  /* The three neutrals */
+  --color-paper: #ffffff;
+  --color-line: #adadad;
+  --color-ink: #48443b;
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-[#eef4ff] font-sans text-ink antialiased;
+  }
+
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+
+  /* Our own arrow, because the browser's sits too close to a rounded edge. */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2348443b' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* The large panel under the folder tabs. Each colour sits below its own tab. */
+@utility folder-panel {
+  background:
+    linear-gradient(to bottom, transparent 45%, rgb(255 255 255 / 0.55) 100%),
+    radial-gradient(
+      ellipse 19% 85% at 62.5% 0%,
+      var(--color-selected) 30%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to right,
+      var(--color-applied) 12%,
+      var(--color-interview) 36%,
+      var(--color-interview) 58%,
+      var(--color-rejected) 86%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
